@@ -580,7 +580,7 @@ export function setupCanvasInteractions(): void {
       return;
     }
     if (R.pointers.size > 2) return;
-    /* Запуск long-press таймера */
+    /* Запуск long-press таймера — 600мс для надежного срабатывания на планшете */
     if (e.pointerType === 'touch' || e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0)) {
       lpLast = { x: e.clientX, y: e.clientY };
       lpFired = false;
@@ -594,6 +594,8 @@ export function setupCanvasInteractions(): void {
         if (pi >= 0) {
           R.multi = [];
           R.sel = { type: 'panel', i: pi };
+          /* Тактильная отдача при открытии меню */
+          if (navigator.vibrate) navigator.vibrate(15);
           openContextMenu(lpLast.x, lpLast.y, { type: 'panel', i: pi });
           draw();
           events.refresh();
@@ -603,11 +605,12 @@ export function setupCanvasInteractions(): void {
         if (oi >= 0) {
           R.multi = [];
           R.sel = { type: 'obstacle', i: oi };
+          if (navigator.vibrate) navigator.vibrate(15);
           openContextMenu(lpLast.x, lpLast.y, { type: 'obstacle', i: oi });
           draw();
           events.refresh();
         }
-      }, 550);
+      }, 600);
     }
     handleDown(e);
   });
