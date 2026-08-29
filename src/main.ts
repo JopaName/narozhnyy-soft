@@ -32,6 +32,8 @@ import { setupContextMenu } from './ui/context-menu';
 import { setupZoomControls } from './ui/zoom-controls';
 import { setupStartFlow } from './ui/start-flow';
 import { setCurrentEdges, getCurrentEdges } from './core/edge-detect';
+import { initCrm } from './core/crm';
+import { setupCrm } from './ui/crm';
 
 events.refresh = refresh;
 events.draw = draw;
@@ -84,6 +86,10 @@ async function init(): Promise<void> {
     (window as unknown as Record<string, unknown>).__R = R;
     (window as unknown as Record<string, unknown>).__setTestEdges = (e: unknown) => setCurrentEdges(e as never);
     (window as unknown as Record<string, unknown>).__getTestEdges = () => getCurrentEdges();
+    
+    /* Инициализация CRM */
+    initCrm();
+    setupCrm();
   } catch (err) {
     console.error(err);
     toast('Ошибка инициализации');

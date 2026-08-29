@@ -190,6 +190,43 @@ export interface VariantRecord {
   data: Record<string, unknown>;
 }
 
+export interface CrmLead {
+  id: string;
+  projectId?: string;
+  clientName: string;
+  phone: string;
+  email: string;
+  address: string;
+  status: 'new' | 'contacted' | 'measurement' | 'proposal' | 'negotiation' | 'won' | 'lost';
+  source: 'call' | 'website' | 'referral' | 'social' | 'other';
+  budget: number;
+  notes: string;
+  createdAt: number;
+  updatedAt: number;
+  nextContactDate?: number;
+  assignedTo: string;
+}
+
+export interface CrmTask {
+  id: string;
+  leadId: string;
+  title: string;
+  description: string;
+  dueDate: number;
+  completed: boolean;
+  priority: 'low' | 'medium' | 'high';
+  createdAt: number;
+}
+
+export interface CrmActivity {
+  id: string;
+  leadId: string;
+  type: 'call' | 'meeting' | 'email' | 'message' | 'note' | 'proposal';
+  content: string;
+  createdAt: number;
+  createdBy: string;
+}
+
 export type BomPer = 'panel' | 'string' | 'project';
 
 export interface BomItem {
