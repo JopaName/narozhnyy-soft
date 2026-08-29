@@ -1,6 +1,7 @@
 /* Флоу создания проекта: экран приветствия → выбор «своя схема» / «найти на карте» */
 
 import { el, toast } from '../core/utils';
+import { state } from '../core/state';
 import { setTool } from './toolbar';
 import { startBlankScheme } from './app';
 import { openMapMode } from './map-browser';
@@ -22,13 +23,24 @@ export function setupStartFlow(): void {
     closeModal();
     startBlankScheme();
     setTool('roof');
-    toast('Обведите контур крыши кликами по углам (двойной тап — замкнуть)');
+    /* Подсказка для новичков — пошаговый онбординг */
+    toast('✏️ Шаг 1: Кликните по первому углу крыши');
+    setTimeout(() => {
+      if (state.tool === 'roof' && state.tempRoof.length === 0) {
+        toast('✏️ Кликните ещё раз — второй угол (прямой угол автоматически)');
+        setTimeout(() => {
+          if (state.tool === 'roof' && state.tempRoof.length < 3) {
+            toast('👍 Отлично! Продолжайте обводить крышу по периметру');
+          }
+        }, 2500);
+      }
+    }, 2000);
   });
 
   el('startMap').addEventListener('click', () => {
     closeModal();
     startBlankScheme();
     void openMapMode(44.5583, 38.0749);
-    toast('Введите адрес или двигайте карту — затем 📌 «Использовать место»');
+    toast('🛰 Введите адрес или найдите крышу на карте — затем 📌 «Использовать место»');
   });
 }
