@@ -16,7 +16,9 @@
     "test:headed": "playwright test --headed",
     "report": "playwright show-report",
     "android:sync": "npm run build && npx cap sync android",
-    "android:build": "npm run build && npx cap sync android && cd android && gradlew.bat assembleDebug"
+    "android:build": "npm run build && npx cap sync android && cd android && gradlew.bat assembleDebug",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write src/**/*.ts"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.0",
@@ -30,8 +32,12 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.53.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
     "autoprefixer": "^10.5.4",
+    "eslint": "^8.57.0",
     "postcss": "^8.5.26",
+    "prettier": "^3.2.5",
     "tailwindcss": "^3.4.19",
     "typescript": "^5.7.2",
     "vite": "^6.3.5",

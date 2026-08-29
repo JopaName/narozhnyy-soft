@@ -1,5 +1,5 @@
 import { MAX_PANELS } from '../core/data';
-import { commit, events, R, redo, undo } from '../core/runtime';
+import { commit, R, redo, undo } from '../core/runtime';
 import { state } from '../core/state';
 import { flushSave } from '../core/projects';
 import type { Point } from '../core/types';
@@ -374,8 +374,8 @@ function handleMove(e: PointerEvent): void {
       const p = state.panels[d.i];
       if (p) {
         const lm = worldToLocal(m, state.arrayAngle);
-        let nx = Math.round((d.sx + (lm.x - d.lmx)) / 0.1) * 0.1;
-        let ny = Math.round((d.sy + (lm.y - d.lmy)) / 0.1) * 0.1;
+        const nx = Math.round((d.sx + (lm.x - d.lmx)) / 0.1) * 0.1;
+        const ny = Math.round((d.sy + (lm.y - d.lmy)) / 0.1) * 0.1;
         p.x = nx;
         p.y = ny;
         /* Снап к краям других панелей и крыши */
